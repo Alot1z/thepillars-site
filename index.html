@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThePillars</title>
+<meta name="description" content="ThePillars turns one goal into a full plan area folder for humans and agents.">
+<style>
+:root {
+  --bg: #f6f8fc; --fg: #0f172a; --muted: #475569; --panel: #ffffff;
+  --border: #dbe2ee; --accent: #2563eb; --accent-soft: #eff6ff;
+  --code-bg: #0b1220; --code-fg: #e2e8f0; --grid: rgba(37,99,235,0.07);
+  --shadow: 0 20px 48px rgba(15,23,42,0.08);
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1020; --fg: #e2e8f0; --muted: #94a3b8; --panel: #111a2e;
+    --border: #1e2a44; --accent: #60a5fa; --accent-soft: #1e3a8a;
+    --code-bg: #050814; --code-fg: #dbeafe; --grid: rgba(96,165,250,0.10);
+    --shadow: 0 20px 48px rgba(0,0,0,0.4);
+  }
+}
+body[data-theme="light"] {
+  --bg:#f6f8fc;--fg:#0f172a;--muted:#475569;--panel:#ffffff;
+  --border:#dbe2ee;--accent:#2563eb;--accent-soft:#eff6ff;
+  --code-bg:#0b1220;--code-fg:#e2e8f0;--grid:rgba(37,99,235,0.07);
+  --shadow:0 20px 48px rgba(15,23,42,0.08);
+}
+body[data-theme="dark"] {
+  --bg:#0b1020;--fg:#e2e8f0;--muted:#94a3b8;--panel:#111a2e;
+  --border:#1e2a44;--accent:#60a5fa;--accent-soft:#1e3a8a;
+  --code-bg:#050814;--code-fg:#dbeafe;--grid:rgba(96,165,250,0.10);
+  --shadow:0 20px 48px rgba(0,0,0,0.4);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--fg); line-height: 1.55;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 0 28px; }
+.brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:18px; }
+.mark { width:36px; height:36px; border:2px solid var(--accent); display:grid; place-items:center; font-family:"Consolas",monospace; font-size:13px; color:var(--accent); border-radius:8px; }
+.nav { display:flex; gap:18px; align-items:center; font-size:14px; }
+button.theme { border:1px solid var(--border); background:var(--panel); color:var(--fg); padding:8px 14px; cursor:pointer; font:inherit; border-radius:8px; min-height:40px; }
+.hero { display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:start; padding:20px 0 48px; }
+.kicker { font-family:"Consolas",monospace; font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; }
+h1 { font-size:clamp(42px,6vw,72px); line-height:1.0; margin:0 0 18px; letter-spacing:-0.035em; }
+.lede { font-size:19px; color:var(--muted); max-width:640px; margin:0 0 26px; }
+.codebox { background:var(--code-bg); color:var(--code-fg); border:1px solid var(--border); padding:14px 16px; font-family:"Consolas","Courier New",monospace; font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; box-shadow:var(--shadow); border-radius:var(--radius); }
+.codebox code { white-space:pre-wrap; word-break:break-word; }
+.codebox button { border:1px solid rgba(255,255,255,0.18); background:transparent; color:var(--code-fg); padding:8px 14px; cursor:pointer; font:inherit; min-height:40px; border-radius:8px; }
+.terminal { background:var(--code-bg); color:var(--code-fg); border:1px solid var(--border); box-shadow:var(--shadow); overflow:hidden; border-radius:var(--radius); }
+.terminal-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.08); font-size:12px; color:#94a3b8; }
+.dot { width:10px; height:10px; border-radius:50%; background:#ef4444; }
+.dot:nth-child(2){background:#f59e0b;}
+.dot:nth-child(3){background:#22c55e;}
+.terminal pre { margin:0; padding:16px; font-family:"Consolas","Courier New",monospace; font-size:13px; line-height:1.45; overflow:auto; }
+.section { padding:48px 0; }
+.section h2 { font-size:28px; margin:0 0 8px; letter-spacing:-0.02em; }
+.section p { color:var(--muted); max-width:760px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+.card { background:var(--panel); border:1px solid var(--border); padding:20px; box-shadow:var(--shadow); border-radius:var(--radius); }
+.card h3 { margin:0 0 8px; font-size:17px; }
+.card p { margin:0; font-size:14px; color:var(--muted); }
+.card code { display:block; margin-top:10px; font-family:"Consolas",monospace; font-size:12px; color:var(--fg); }
+.numbers { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px; }
+.stat { background:var(--panel); border:1px solid var(--border); padding:20px; border-radius:var(--radius); }
+.stat strong { display:block; font-size:32px; letter-spacing:-0.03em; }
+.stat span { color:var(--muted); font-size:13px; }
+.workflow { display:grid; gap:12px; margin-top:20px; }
+.step { display:grid; grid-template-columns:44px 1fr; gap:14px; background:var(--panel); border:1px solid var(--border); padding:16px; border-radius:var(--radius); }
+.step b { width:44px; height:44px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); font-family:"Consolas",monospace; border-radius:8px; }
+.limits { display:grid; gap:10px; margin-top:20px; }
+.limit { border-left:3px solid var(--accent); padding:12px 16px; background:var(--panel); border-radius:0 var(--radius) var(--radius) 0; }
+.safety { display:grid; gap:10px; margin-top:20px; }
+.safe { padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); font-size:14px; }
+footer { border-top:1px solid var(--border); padding:28px 0 48px; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+@media (max-width:860px) { .hero { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } .numbers { grid-template-columns:1fr 1fr; } }
+@media (max-width:520px) { .numbers { grid-template-columns:1fr; } .wrap { padding:18px; } }
+@media print { body { background:#fff; color:#000; } .codebox button, .theme { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="mark">TP</div><span>ThePillars</span></div>
+    <nav class="nav">
+      <a href="#how">How</a>
+      <a href="#rules">Rules</a>
+      <a href="#limits">Limits</a>
+      <a href="#safety">Safety</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch color theme">Theme</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Fig. 1 - planning engine</div>
+      <h1>One goal in.<br>A full plan folder out.</h1>
+      <p class="lede">
+        ThePillars writes PLAN.md, REQUIREMENTS.md, TASKS.md, TODO.md, BLOCKERS.md,
+        EVIDENCE.md, RISKS.md, and ACCEPTANCE.md. It is for humans and agents who need
+        a plan that survives the chat.
+      </p>
+      <div class="codebox">
+        <code>node cli.mjs new "Build a parser" --dir ./plans</code>
+        <button type="button" data-copy='node cli.mjs new "Build a parser" --dir ./plans'>Copy</button>
+      </div>
+    </div>
+    <div class="terminal" aria-label="Terminal output from this PC">
+      <div class="terminal-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span>terminal - node cli.mjs new "Build a parser"</span>
+      </div>
+      <pre>{
+  "ok": true,
+  "id": "build-a-parser",
+  "folder": "./plans/build-a-parser",
+  "created": true,
+  "written": [
+    "PLAN.md", "REQUIREMENTS.md", "TASKS.md", "TODO.md",
+    "BLOCKERS.md", "EVIDENCE.md", "RISKS.md", "ACCEPTANCE.md"
+  ],
+  "skipped": []
+}</pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Measured on this PC</div>
+    <h2>Numbers with a source</h2>
+    <p>Every value below came from a command run on this machine. The source is in the repository README and EVIDENCE files.</p>
+    <div class="numbers">
+      <div class="stat"><strong>8</strong><span>tests pass, 0 fail</span></div>
+      <div class="stat"><strong>8</strong><span>files per plan folder</span></div>
+      <div class="stat"><strong>800</strong><span>files in this repo census</span></div>
+      <div class="stat"><strong>0</strong><span>network requests made</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="kicker">Building blocks</div>
+    <h2>What the tool does</h2>
+    <p>Small pieces with one job. No runtime dependencies.</p>
+    <div class="grid">
+      <div class="card"><h3>new</h3><p>Slugify the goal, create a folder, and write 8 templates with the goal inserted.</p><code>pillars new "goal" --dir ./plans</code></div>
+      <div class="card"><h3>expand</h3><p>Add only the files that are missing. Existing files stay untouched.</p><code>pillars expand ./plans/goal</code></div>
+      <div class="card"><h3>audit</h3><p>Check which of the 8 files exist and report a score.</p><code>pillars audit ./plans/goal</code></div>
+      <div class="card"><h3>status</h3><p>Read plan metadata from a local SQLite database.</p><code>pillars status [id]</code></div>
+      <div class="card"><h3>census</h3><p>Walk a folder and count files, bytes, and hashes. Rust first, Node fallback.</p><code>pillars census ./plans</code></div>
+      <div class="card"><h3>MCP</h3><p>Expose expand, status, audit, and next over stdio.</p><code>node mcp.mjs</code></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">One real workflow</div>
+    <h2>From goal to checked folder</h2>
+    <div class="workflow">
+      <div class="step"><b>1</b><div><strong>Create</strong><br><code>node cli.mjs new "Build a parser" --dir ./plans</code><br>Writes 8 files. Skipped 0.</div></div>
+      <div class="step"><b>2</b><div><strong>Expand</strong><br><code>node cli.mjs expand ./plans/build-a-parser</code><br>Writes 0 files. Skipped 8. Nothing is overwritten.</div></div>
+      <div class="step"><b>3</b><div><strong>Audit</strong><br><code>node cli.mjs audit ./plans/build-a-parser</code><br>Present 8. Missing 0. Score 8/8.</div></div>
+      <div class="step"><b>4</b><div><strong>Census</strong><br><code>node cli.mjs census ./plans/build-a-parser</code><br>8 files. 5090 bytes. Rust engine. blake3.</div></div>
+    </div>
+  </section>
+
+
+  <section class="section" id="rules">
+    <div class="kicker">Rules</div>
+    <h2>Project rules, built in</h2>
+    <p>ThePillars reads project rules from .pillars/rules.json and checks them during audit and expand.</p>
+    <div class="grid">
+      <div class="card"><h3>list</h3><p>Show all rules, built-in and user.</p><code>pillars rules list</code></div>
+      <div class="card"><h3>add</h3><p>Prompted rule with validation before save.</p><code>pillars rules add</code></div>
+      <div class="card"><h3>check</h3><p>Run all enabled rules, pass or fail.</p><code>pillars rules check</code></div>
+      <div class="card"><h3>assist</h3><p>Guided assistant to draft a rule.</p><code>pillars rules assist</code></div>
+      <div class="card"><h3>remove</h3><p>Remove a user rule by id.</p><code>pillars rules remove &lt;id&gt;</code></div>
+      <div class="card"><h3>audit</h3><p>Audit reads active rules and reports results.</p><code>pillars audit ./plans/goal</code></div>
+    </div>
+  </section>
+
+  <section class="section" id="limits">
+    <div class="kicker">Limits</div>
+    <h2>What is not done yet</h2>
+    <div class="limits">
+      <div class="limit">Node 26 or newer is required. Tested with Node v26.5.0.</div>
+      <div class="limit">The Rust helper is a Windows binary. If it is missing, Node walks the folder and uses sha256.</div>
+      <div class="limit">Census counts every file under the path, including files in .git.</div>
+      <div class="limit">The MCP server uses stdio and has no authentication.</div>
+      <div class="limit">There is no published npm package and no installer yet.</div>
+      <div class="limit">The shared T-10 item is open: stop-proof cannot auto-draft a report because the hook payload has no stable area-folder name.</div>
+    </div>
+  </section>
+
+  <section class="section" id="safety">
+    <div class="kicker">Safety and data</div>
+    <h2>What it reads and writes</h2>
+    <div class="safety">
+      <div class="safe">Census reads the target folder and hashes its files.</div>
+      <div class="safe">New, expand, and audit write plan folders.</div>
+      <div class="safe">Plan metadata is stored in a local SQLite database.</div>
+      <div class="safe">No command makes a network request or sends telemetry.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>MIT license. Implementation stays private; this page is presentation only.</div>
+    <div><a href="https://github.com/Alot1z/ThePillars">Private repository</a></div>
+  </footer>
+</div>
+<style>
+.section { padding: 48px 0; }
+.section h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+.section p { color: var(--muted); max-width: 760px; }
+.kicker { font-family: "Consolas", monospace; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); padding: 20px; box-shadow: var(--shadow); border-radius: var(--radius); }
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); }
+.card code { display: block; margin-top: 10px; font-family: "Consolas", monospace; font-size: 12px; color: var(--fg); }
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+.stat { background: var(--panel); border: 1px solid var(--border); padding: 20px; border-radius: var(--radius); }
+.stat strong { display: block; font-size: 32px; letter-spacing: -0.03em; }
+.stat span { color: var(--muted); font-size: 13px; }
+.workflow { display: grid; gap: 12px; margin-top: 20px; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--border); padding: 16px; border-radius: var(--radius); }
+.step b { width: 44px; height: 44px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-family: "Consolas", monospace; border-radius: 8px; }
+.limits { display: grid; gap: 10px; margin-top: 20px; }
+.limit { border-left: 3px solid var(--accent); padding: 12px 16px; background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; }
+.safety { display: grid; gap: 10px; margin-top: 20px; }
+.safe { padding: 12px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; }
+footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .numbers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .numbers { grid-template-columns: 1fr; } .wrap { padding: 18px; } }
+@media print { body { background: #fff; color: #000; } .codebox button, .theme { display: none; } }
+</style>
+<script>
+(function () {
+  const root = document.body;
+  const saved = localStorage.getItem("tp-theme");
+  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  const btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    let now;
+    if (!root.dataset.theme) {
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+    } else {
+      now = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = now;
+    }
+    localStorage.setItem("tp-theme", root.dataset.theme);
+  });
+  document.querySelectorAll("[data-copy]").forEach(function (el) {
+    el.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(el.getAttribute("data-copy"));
+        const old = el.textContent;
+        el.textContent = "Copied";
+        setTimeout(function () { el.textContent = old; }, 1200);
+      } catch (e) {
+        el.textContent = "Copy failed";
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
